@@ -327,7 +327,7 @@ class LiveCheckTests(unittest.TestCase):
         def fake_opener(_req, _timeout):
             return FakeHTTPResponse(b'{"data":"oops"}')
 
-        with self.assertRaises(ValueError):
+        with self.assertRaises(TypeError):
             check_setup.fetch_models(
                 base_url="https://iranrouter.com/v1",
                 api_key="ir-unit-key",

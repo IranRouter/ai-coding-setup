@@ -103,7 +103,7 @@ def validate_base_url(raw_url: str, kind: str = "openai") -> list[str]:
 
     path = parsed.path.rstrip("/")
     if kind == "openai":
-        if path.endswith("/chat/completions") or path.endswith("/responses") or path.endswith("/models"):
+        if path.endswith(("/chat/completions", "/responses", "/models")):
             issues.append(
                 "OpenAI base URL should stop at /v1 (remove /chat/completions, /responses, or /models)."
             )
@@ -114,7 +114,7 @@ def validate_base_url(raw_url: str, kind: str = "openai") -> list[str]:
         elif not path.endswith("/v1"):
             issues.append("OpenAI base URL should end with /v1 (e.g. https://iranrouter.com/v1).")
     elif kind == "anthropic":
-        if path.endswith("/v1") or path.endswith("/v1/messages"):
+        if path.endswith(("/v1", "/v1/messages")):
             issues.append(
                 "Anthropic base URL must stop at /anthropic without /v1 (Claude Code appends /v1/messages)."
             )
@@ -326,7 +326,7 @@ def fetch_models(
 
     payload = json.loads(body.decode("utf-8"))
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        raise ValueError("Unexpected /models response format: expected a JSON object with a 'data' list.")
+        raise TypeError("Unexpected /models response format: expected a JSON object with a 'data' list.")
     ids = {
         item["id"]
         for item in payload["data"]
@@ -395,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.live:
         try:
             models = fetch_models(args.openai_base_url, api_key)
-        except (OSError, ValueError, urllib.error.HTTPError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, TypeError, urllib.error.HTTPError, json.JSONDecodeError) as exc:
             print(f"[FAIL] Live /models check failed: {exc}", file=sys.stderr)
             return 1
         print(f"[OK] Live /models check returned {len(models)} accessible model(s).")
