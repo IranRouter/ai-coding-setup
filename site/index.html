@@ -3,10 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
   <title>تنظیم ابزارهای کدنویسی هوش مصنوعی با ایران روتر | IranRouter AI Coding Setup</title>
   <meta name="description" content="تولیدکنندهٔ آفلاین فایل تنظیمات Claude Code، opencode، Codex CLI، Continue، Cursor و Cline برای اتصال به API رسمی ایران روتر (iranrouter.com).">
   <style>
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("./fonts/Vazirmatn-Variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
       --brand: #27457f;
       --bg: #f6f8fc;
@@ -29,11 +36,12 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
+    button, select, input { font-family: inherit; }
     .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
     header {
       background: var(--brand);
@@ -141,6 +149,7 @@
         <a href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-quickstart-fa">مستندات فارسی</a>
         <a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-models-fa">فهرست مدل‌ها</a>
         <a href="https://iranrouter.com/en/docs/guides/tools?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-tools-en">Tools Docs (EN)</a>
+        <a href="https://iranrouter.github.io/">پورتال پروژه‌های ایران روتر</a>
         <a href="https://github.com/IranRouter/ai-coding-setup">GitHub Repo</a>
         <a href="https://github.com/IranRouter/examples">API Examples</a>
       </div>

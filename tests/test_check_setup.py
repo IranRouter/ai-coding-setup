@@ -381,6 +381,8 @@ class TemplateIntegrityTests(unittest.TestCase):
         path = REPO_ROOT / "site" / "index.html"
         html = path.read_text(encoding="utf-8")
         self.assertIn("Content-Security-Policy", html)
+        self.assertIn("Vazirmatn", html)
+        self.assertTrue((REPO_ROOT / "site" / "fonts" / "Vazirmatn-Variable.woff2").is_file())
         self.assertIn("https://iranrouter.com/v1", html)
         self.assertIn("https://iranrouter.com/anthropic", html)
         self.assertIn("iranrouter.com", html)
