@@ -21,9 +21,9 @@
 
 <div dir="rtl">
 
-## اتصال Continue به ایران‌روتر (فارسی)
+## اتصال Continue به ایران روتر (فارسی)
 
-با [ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=continue-intro-fa) (درگاه رسمی API هوش مصنوعی در ایران با پرداخت ریالی) می‌توانید اکستنشن **Continue** را در VS Code و JetBrains بدون نیاز به کارت ارزی راه‌اندازی کنید.
+با [ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=continue-intro-fa) (درگاه رسمی API هوش مصنوعی در ایران با پرداخت ریالی) می‌توانید اکستنشن **Continue** را در VS Code و JetBrains بدون نیاز به کارت ارزی راه‌اندازی کنید.
 
 1. فایل [`config.yaml.example`](config.yaml.example) را به `~/.continue/config.yaml` کپی کنید.
 2. مقدار `IRANROUTER_API_KEY` را در بخش secrets اکستنشن Continue قرار دهید.
@@ -31,6 +31,6 @@
 
 - [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=continue-quickstart-fa) · [فهرست مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=continue-models-fa)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

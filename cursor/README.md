@@ -22,18 +22,18 @@
 
 <div dir="rtl">
 
-## اتصال Cursor به ایران‌روتر (فارسی)
+## اتصال Cursor به ایران روتر (فارسی)
 
-[ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cursor-intro-fa) درگاه رسمی API هوش مصنوعی در ایران است؛ با یک کلید `ir-` و پرداخت ریالی می‌توانید **Cursor** را بدون نیاز به کارت ارزی به صدها مدل برتر وصل کنید.
+[ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cursor-intro-fa) درگاه رسمی API هوش مصنوعی در ایران است؛ با یک کلید `ir-` و پرداخت ریالی می‌توانید **Cursor** را بدون نیاز به کارت ارزی به صدها مدل برتر وصل کنید.
 
 1. وارد [iranrouter.com](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cursor-signin-fa) شوید و یک کلید اختصاصی با سقف بودجهٔ روزانه بسازید.
 2. در **Cursor Settings → Models** گزینهٔ **Override OpenAI Base URL** را فعال کنید و مقدار `https://iranrouter.com/v1` را وارد کنید.
 3. کلید `ir-...` خود را در **OpenAI API Key** بگذارید و فعال کنید.
 4. با **Add Model** شناسهٔ دقیق مدل را از [صفحهٔ مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cursor-models-fa) اضافه کنید (پلن رایگان: `:free`؛ کلید اعتباری: بدون `:free`).
-5. بعد از اولین پرامپت، بخش **Usage** داشبورد ایران‌روتر را چک کنید تا از عبور درخواست مطمئن شوید.
+5. بعد از اولین پرامپت، بخش **Usage** داشبورد ایران روتر را چک کنید تا از عبور درخواست مطمئن شوید.
 
 - [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cursor-quickstart-fa) · [عیب‌یابی](../docs/troubleshooting.md)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

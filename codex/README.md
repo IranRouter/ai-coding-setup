@@ -37,9 +37,9 @@ python3 scripts/check_setup.py --config ~/.codex/config.toml
 
 <div dir="rtl">
 
-## اتصال Codex CLI به ایران‌روتر (فارسی)
+## اتصال Codex CLI به ایران روتر (فارسی)
 
-[ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=codex-intro-fa) درگاه رسمی API هوش مصنوعی در ایران است و از endpoint سازگار با OpenAI Responses روی نشانی `https://iranrouter.com/v1` پشتیبانی می‌کند.
+[ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=codex-intro-fa) درگاه رسمی API هوش مصنوعی در ایران است و از endpoint سازگار با OpenAI Responses روی نشانی `https://iranrouter.com/v1` پشتیبانی می‌کند.
 
 1. فایل [`config.toml.example`](config.toml.example) را در `~/.codex/config.toml` قرار دهید (در ویندوز: `%USERPROFILE%\.codex\config.toml`).
 2. کلید را در متغیر محیطی `IRANROUTER_API_KEY` تنظیم کنید (فیلد `env_key` فقط نام متغیر است، نه خود کلید).
@@ -47,6 +47,6 @@ python3 scripts/check_setup.py --config ~/.codex/config.toml
 
 - [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=codex-quickstart-fa) · [فهرست مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=codex-models-fa)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

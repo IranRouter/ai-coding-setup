@@ -57,9 +57,9 @@ python3 -m unittest discover -s tests -v
 
 <div dir="rtl">
 
-## تنظیم ابزارهای کدنویسی هوش مصنوعی با ایران‌روتر (فارسی)
+## تنظیم ابزارهای کدنویسی هوش مصنوعی با ایران روتر (فارسی)
 
-این مخزن شامل فایل‌های تنظیمات آماده و یک اسکریپت بررسی آفلاین برای اتصال ابزارهای محبوب برنامه‌نویسی به [ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=readme-intro-fa) است — بدون کارت ارزی، با پرداخت ریالی و فقط با یک کلید `ir-`.
+این مخزن شامل فایل‌های تنظیمات آماده و یک اسکریپت بررسی آفلاین برای اتصال ابزارهای محبوب برنامه‌نویسی به [ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=readme-intro-fa) است — بدون کارت ارزی، با پرداخت ریالی و فقط با یک کلید `ir-`.
 
 | ابزار | آدرس پایه (`Base URL`) | پوشه |
 |---|---|---|

@@ -404,6 +404,23 @@ class TemplateIntegrityTests(unittest.TestCase):
                 f"Potential real API key found in {path}",
             )
 
+    def test_persian_brand_spelling_uses_plain_space(self):
+        bad_brand = re.compile("ایران[\u200c\u200d\u200e\u200f]+روتر|ایرانروتر")
+        for path in REPO_ROOT.rglob("*"):
+            if (
+                ".git" in path.parts
+                or "__pycache__" in path.parts
+                or path.is_dir()
+                or path.suffix == ".pyc"
+                or path.name == "test_check_setup.py"
+            ):
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            self.assertIsNone(
+                bad_brand.search(text),
+                f"Use 'ایران روتر' with a regular space in {path}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

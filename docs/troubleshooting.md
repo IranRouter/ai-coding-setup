@@ -18,14 +18,14 @@ Official error reference: [iranrouter.com/en/docs/errors](https://iranrouter.com
 
 <div dir="rtl">
 
-## عیب‌یابی اتصال ابزارهای کدنویسی به ایران‌روتر (فارسی)
+## عیب‌یابی اتصال ابزارهای کدنویسی به ایران روتر (فارسی)
 
 - **خطای `404` در Cursor / opencode / Cline / Continue:** آدرس پایه باید دقیقاً `https://iranrouter.com/v1` باشد (بدون `/chat/completions` یا `/responses`).
 - **خطای `404` در Claude Code:** مقدار `ANTHROPIC_BASE_URL` باید دقیقاً `https://iranrouter.com/anthropic` باشد (**بدون `/v1`**).
 - **خطای `401`:** کلید `ir-` معتبر نیست یا در متغیر محیطی بارگذاری نشده است.
 - **خطای `403 model_plan_only`:** با کلید اعتباری نباید از پسوند `:free` استفاده کنید.
 - **خطای `403 model_not_in_free_tier`:** مدل انتخابی در پلن رایگان نیست؛ مدل رایگان انتخاب کنید یا کلید را روی پرداخت به‌ازای مصرف بگذارید.
-- **درخواست در بخش Usage داشبورد دیده نمی‌شود:** یعنی Base URL ابزار هنوز روی ایران‌روتر تنظیم نشده است.
+- **درخواست در بخش Usage داشبورد دیده نمی‌شود:** یعنی Base URL ابزار هنوز روی ایران روتر تنظیم نشده است.
 
 برای بررسی آفلاین فایل تنظیمات خود اجرا کنید:
 
@@ -33,8 +33,8 @@ Official error reference: [iranrouter.com/en/docs/errors](https://iranrouter.com
 python3 scripts/check_setup.py --config <path-to-config>
 ```
 
-- [مستندات رسمی خطاهای ایران‌روتر](https://iranrouter.com/en/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=trouble-errors-fa) · [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=trouble-quickstart-fa)
+- [مستندات رسمی خطاهای ایران روتر](https://iranrouter.com/en/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=trouble-errors-fa) · [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=trouble-quickstart-fa)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

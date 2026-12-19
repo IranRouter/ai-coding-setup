@@ -48,9 +48,9 @@ python3 scripts/check_setup.py \
 
 <div dir="rtl">
 
-## اتصال Claude Code به ایران‌روتر (فارسی)
+## اتصال Claude Code به ایران روتر (فارسی)
 
-[ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=claude-code-intro-fa) درگاه رسمی API هوش مصنوعی در ایران است که با **یک کلید `ir-`** و پرداخت ریالی (بدون کارت ارزی) امکان اتصال به مدل‌های Claude، GPT، Gemini، DeepSeek و بیش از ۵۷۰ مدل دیگر را فراهم می‌کند.
+[ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=claude-code-intro-fa) درگاه رسمی API هوش مصنوعی در ایران است که با **یک کلید `ir-`** و پرداخت ریالی (بدون کارت ارزی) امکان اتصال به مدل‌های Claude، GPT، Gemini، DeepSeek و بیش از ۵۷۰ مدل دیگر را فراهم می‌کند.
 
 ### تنظیم در macOS / Linux
 
@@ -77,6 +77,6 @@ claude
 - کلید واقعی را داخل فایل JSON ذخیره نکنید و همیشه در متغیر محیطی بگذارید.
 - [راهنمای رسمی فارسی Claude Code](https://iranrouter.com/fa/docs/guides/tools/claude-code?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=claude-code-guide-fa) · [فهرست مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=claude-code-models-fa) · [عیب‌یابی](../docs/troubleshooting.md)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

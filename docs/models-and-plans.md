@@ -26,13 +26,13 @@
 
 ## راهنمای مدل‌ها و پلن‌ها (فارسی)
 
-در [ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=models-doc-intro-fa) شناسهٔ دقیق مدل‌ها در [فهرست مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=models-doc-list-fa) قرار دارد.
+در [ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=models-doc-intro-fa) شناسهٔ دقیق مدل‌ها در [فهرست مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=models-doc-list-fa) قرار دارد.
 
 - **پلن رایگان:** از شناسهٔ دارای پسوند `:free` مثل `deepseek/deepseek-v4-flash:free` استفاده کنید. اگر مدلی خارج از پلن رایگان صدا زده شود، خطای `403 model_not_in_free_tier` می‌گیرید.
 - **کلید اعتباری (پرداخت به‌ازای مصرف):** پسوند `:free` را بردارید (مثلاً `deepseek/deepseek-v4-flash`). ارسال شناسهٔ `:free` با کلید اعتباری خطای `403 model_plan_only` برمی‌گرداند.
 - **Claude Code:** مدل `anthropic/claude-sonnet-4.6` نیازمند کلید اعتباری با کیف پول شارژشده است.
 - **امنیت و کنترل هزینه:** برای هر ابزار کدنویسی یک کلید جداگانه با سقف مصرف روزانه بسازید.
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

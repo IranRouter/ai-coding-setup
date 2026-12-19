@@ -22,17 +22,17 @@
 
 <div dir="rtl">
 
-## اتصال Cline به ایران‌روتر (فارسی)
+## اتصال Cline به ایران روتر (فارسی)
 
-با [ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cline-intro-fa) (درگاه رسمی API هوش مصنوعی در ایران با پرداخت ریالی) می‌توانید **Cline** را در VS Code بدون کارت ارزی اجرا کنید.
+با [ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cline-intro-fa) (درگاه رسمی API هوش مصنوعی در ایران با پرداخت ریالی) می‌توانید **Cline** را در VS Code بدون کارت ارزی اجرا کنید.
 
 1. تنظیمات اکستنشن **Cline** را باز کنید.
 2. گزینهٔ **API Provider** را روی **OpenAI Compatible** قرار دهید.
 3. مقدار **Base URL** را دقیقاً `https://iranrouter.com/v1` بگذارید (بدون `/chat/completions`).
-4. کلید `ir-...` و یک **Model ID** دارای قابلیت **Tool Calling** را از [فهرست مدل‌های ایران‌روتر](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cline-models-fa) وارد کنید.
+4. کلید `ir-...` و یک **Model ID** دارای قابلیت **Tool Calling** را از [فهرست مدل‌های ایران روتر](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cline-models-fa) وارد کنید.
 
 - [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=cline-quickstart-fa) · [عیب‌یابی](../docs/troubleshooting.md)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>

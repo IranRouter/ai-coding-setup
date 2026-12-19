@@ -36,9 +36,9 @@ python3 scripts/check_setup.py --config ~/.config/opencode/opencode.json
 
 <div dir="rtl">
 
-## اتصال opencode به ایران‌روتر (فارسی)
+## اتصال opencode به ایران روتر (فارسی)
 
-با [ایران‌روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=opencode-intro-fa) (درگاه رسمی API هوش مصنوعی در ایران با پرداخت ریالی و بدون کارت ارزی) می‌توانید **opencode** را مستقیماً به بیش از ۵۷۰ مدل هوش مصنوعی وصل کنید.
+با [ایران روتر](https://iranrouter.com/fa?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=opencode-intro-fa) (درگاه رسمی API هوش مصنوعی در ایران با پرداخت ریالی و بدون کارت ارزی) می‌توانید **opencode** را مستقیماً به بیش از ۵۷۰ مدل هوش مصنوعی وصل کنید.
 
 1. فایل [`opencode.json.example`](opencode.json.example) را در `~/.config/opencode/opencode.json` (یا ریشهٔ پروژه با نام `opencode.json`) کپی کنید.
 2. کلید `ir-...` خود را در متغیر محیطی `IRANROUTER_API_KEY` بگذارید (هیچ کلیدی در JSON ذخیره نمی‌شود).
@@ -46,6 +46,6 @@ python3 scripts/check_setup.py --config ~/.config/opencode/opencode.json
 
 - [شروع سریع فارسی](https://iranrouter.com/fa/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=opencode-quickstart-fa) · [فهرست مدل‌ها](https://iranrouter.com/fa/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=opencode-models-fa) · [راهنمای پلن‌ها](../docs/models-and-plans.md)
 
-> تنها وب‌سایت رسمی برند ایران‌روتر **iranrouter.com** است.
+> تنها وب‌سایت رسمی برند ایران روتر **iranrouter.com** است.
 
 </div>
