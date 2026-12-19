@@ -1,0 +1,11 @@
+# Copy to ~/.codex/config.toml (macOS/Linux) or %USERPROFILE%\.codex\config.toml (Windows).
+# Export your key in your shell instead of writing it here:
+#   export IRANROUTER_API_KEY="ir-..."
+model = "deepseek/deepseek-v4-flash:free"
+model_provider = "iranrouter"
+
+[model_providers.iranrouter]
+name = "IranRouter"
+base_url = "https://iranrouter.com/v1"
+env_key = "IRANROUTER_API_KEY"
+wire_api = "responses"

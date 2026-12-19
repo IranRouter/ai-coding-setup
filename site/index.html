@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>تنظیم ابزارهای کدنویسی هوش مصنوعی با ایران‌روتر | IranRouter AI Coding Setup</title>
+  <meta name="description" content="تولیدکنندهٔ آفلاین فایل تنظیمات Claude Code، opencode، Codex CLI، Continue، Cursor و Cline برای اتصال به API رسمی ایران‌روتر (iranrouter.com).">
+  <style>
+    :root {
+      --brand: #27457f;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #162033;
+      --muted: #526078;
+      --border: #d7e0ee;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --card: #111b2e;
+        --text: #e6edf8;
+        --muted: #9eb0cc;
+        --border: #23334f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      background: var(--brand);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    header p { margin: 0; opacity: 0.92; }
+    header a { color: #dbeafe; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    pre {
+      margin: 12px 0 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    button {
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .links a { color: var(--brand); text-decoration: none; font-weight: 600; }
+    @media (prefers-color-scheme: dark) { .links a { color: #93b4f5; } }
+    footer { font-size: 0.88rem; color: var(--muted); margin-top: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>تولیدکنندهٔ تنظیمات ابزارهای کدنویسی ایران‌روتر</h1>
+      <p>آفلاین، بدون ارسال هیچ کلید API به مرورگر یا سرور. مناسب اتصال Cursor، Claude Code، opencode، Codex CLI، Continue و Cline به <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-header-fa">iranrouter.com</a>.</p>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <label for="tool">ابزار کدنویسی (Tool)</label>
+          <select id="tool">
+            <option value="claude-code">Claude Code (/anthropic)</option>
+            <option value="opencode">opencode (/v1)</option>
+            <option value="codex">OpenAI Codex CLI (/v1)</option>
+            <option value="continue">Continue (/v1)</option>
+            <option value="cursor">Cursor (/v1)</option>
+            <option value="cline">Cline (/v1)</option>
+          </select>
+        </div>
+        <div>
+          <label for="plan">نوع کلید / پلن (Plan)</label>
+          <select id="plan">
+            <option value="free">پلن رایگان (Free — با پسوند :free)</option>
+            <option value="paid">کلید اعتباری (Pay-as-you-go — بدون :free)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="meta" id="target-note"></div>
+        <button type="button" id="copy-btn">کپی تنظیمات</button>
+      </div>
+      <pre id="output"></pre>
+      <p class="meta">نکته امنیتی: هیچ کلید واقعی داخل این صفحه وارد نکنید. بعد از کپی، کلید <code>ir-...</code> را فقط در متغیر محیطی یا بخش امن ابزار قرار دهید.</p>
+    </section>
+
+    <section class="card">
+      <h2>English Summary</h2>
+      <p><strong>IranRouter</strong> (<a href="https://iranrouter.com/en?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-en">iranrouter.com</a>) is the official AI API gateway for Iran: one <code>ir-</code> key for GPT, Claude, Gemini, DeepSeek, and 570+ models with Rial billing. This static page runs 100% locally in your browser with zero external scripts or network calls.</p>
+      <div class="links">
+        <a href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-quickstart-fa">مستندات فارسی</a>
+        <a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-models-fa">فهرست مدل‌ها</a>
+        <a href="https://iranrouter.com/en/docs/guides/tools?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-tools-en">Tools Docs (EN)</a>
+        <a href="https://github.com/IranRouter/ai-coding-setup">GitHub Repo</a>
+        <a href="https://github.com/IranRouter/examples">API Examples</a>
+      </div>
+    </section>
+
+    <footer>
+      تنها وب‌سایت رسمی برند ایران‌روتر <strong>iranrouter.com</strong> است.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var toolEl = document.getElementById("tool");
+      var planEl = document.getElementById("plan");
+      var noteEl = document.getElementById("target-note");
+      var outEl = document.getElementById("output");
+      var copyBtn = document.getElementById("copy-btn");
+
+      function render() {
+        var tool = toolEl.value;
+        var isPaid = planEl.value === "paid";
+        var model = isPaid ? "deepseek/deepseek-v4-flash" : "deepseek/deepseek-v4-flash:free";
+        var note = "";
+        var text = "";
+
+        if (tool === "claude-code") {
+          note = "Claude Code uses /anthropic (without /v1). Requires a pay-as-you-go key for Claude models.";
+          text = [
+            'export ANTHROPIC_BASE_URL="https://iranrouter.com/anthropic"',
+            'export ANTHROPIC_API_KEY="ir-..."',
+            'export ANTHROPIC_MODEL="anthropic/claude-sonnet-4.6"',
+            "claude"
+          ].join("\n");
+        } else if (tool === "opencode") {
+          note = "Save as ~/.config/opencode/opencode.json and export IRANROUTER_API_KEY.";
+          text = JSON.stringify({
+            $schema: "https://opencode.ai/config.json",
+            model: "iranrouter/" + model,
+            providers: {
+              iranrouter: {
+                name: "IranRouter",
+                env: ["IRANROUTER_API_KEY"],
+                package: "@opencode/ai/providers/openai-compatible",
+                settings: { baseURL: "https://iranrouter.com/v1" },
+                models: (function () {
+                  var m = {};
+                  m[model] = { name: isPaid ? "DeepSeek V4 Flash" : "DeepSeek V4 Flash (Free Plan)" };
+                  return m;
+                })()
+              }
+            }
+          }, null, 2);
+        } else if (tool === "codex") {
+          note = "Save as ~/.codex/config.toml and export IRANROUTER_API_KEY.";
+          text = [
+            'model = "' + model + '"',
+            'model_provider = "iranrouter"',
+            "",
+            "[model_providers.iranrouter]",
+            'name = "IranRouter"',
+            'base_url = "https://iranrouter.com/v1"',
+            'env_key = "IRANROUTER_API_KEY"',
+            'wire_api = "responses"'
+          ].join("\n");
+        } else if (tool === "continue") {
+          note = "Save as ~/.continue/config.yaml and store IRANROUTER_API_KEY in Continue secrets.";
+          text = [
+            "name: IranRouter Coding Setup",
+            "version: 1.0.0",
+            "schema: v1",
+            "",
+            "models:",
+            "  - name: IranRouter - DeepSeek V4 Flash",
+            "    provider: openai",
+            "    model: " + model,
+            "    apiBase: https://iranrouter.com/v1",
+            "    apiKey: ${{ secrets.IRANROUTER_API_KEY }}",
+            "    roles:",
+            "      - chat",
+            "      - edit",
+            "      - apply"
+          ].join("\n");
+        } else if (tool === "cursor") {
+          note = "Cursor Settings -> Models -> Override OpenAI Base URL.";
+          text = [
+            "Override OpenAI Base URL: https://iranrouter.com/v1",
+            "OpenAI API Key: ir-...",
+            "Model ID: " + model
+          ].join("\n");
+        } else {
+          note = "Cline Settings -> API Provider: OpenAI Compatible.";
+          text = [
+            "API Provider: OpenAI Compatible",
+            "Base URL: https://iranrouter.com/v1",
+            "API Key: ir-...",
+            "Model ID: " + model
+          ].join("\n");
+        }
+
+        noteEl.textContent = note;
+        outEl.textContent = text;
+      }
+
+      copyBtn.addEventListener("click", function () {
+        if (!navigator.clipboard) {
+          copyBtn.textContent = "دستی کپی کنید";
+          return;
+        }
+        navigator.clipboard.writeText(outEl.textContent).then(function () {
+          copyBtn.textContent = "کپی شد!";
+          setTimeout(function () { copyBtn.textContent = "کپی تنظیمات"; }, 1800);
+        });
+      });
+
+      toolEl.addEventListener("change", render);
+      planEl.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

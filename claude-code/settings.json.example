@@ -1,0 +1,6 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://iranrouter.com/anthropic",
+    "ANTHROPIC_MODEL": "anthropic/claude-sonnet-4.6"
+  }
+}

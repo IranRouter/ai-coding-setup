@@ -1,0 +1,32 @@
+name: Live Models Check (Manual)
+
+# Strictly opt-in: never runs automatically on push or pull_request.
+# Configure repository secret IRANROUTER_API_KEY before running manually.
+# Read-only GET /v1/models check — generates zero tokens and incurs zero cost.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-models:
+    name: Verify /v1/models connectivity
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      IRANROUTER_API_KEY: ${{ secrets.IRANROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run check_setup.py --live
+        run: |
+          if [ -z "${IRANROUTER_API_KEY}" ]; then
+            echo "::error::Set IRANROUTER_API_KEY in GitHub Secrets before running this workflow."
+            exit 1
+          fi
+          python3 scripts/check_setup.py --live

@@ -1,0 +1,14 @@
+name: IranRouter Coding Setup
+version: 1.0.0
+schema: v1
+
+models:
+  - name: IranRouter - DeepSeek V4 Flash (Free)
+    provider: openai
+    model: deepseek/deepseek-v4-flash:free
+    apiBase: https://iranrouter.com/v1
+    apiKey: ${{ secrets.IRANROUTER_API_KEY }}
+    roles:
+      - chat
+      - edit
+      - apply

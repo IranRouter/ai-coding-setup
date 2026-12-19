@@ -1,0 +1,21 @@
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+claude-code/env.sh
+claude-code/settings.json
+opencode/opencode.json
+codex/config.toml
+continue/config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+title = "IranRouter AI Coding Setup Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "iranrouter-api-key"
+description = "Detected a potential IranRouter API key"
+regex = '''\bir-[A-Za-z0-9_-]{20,}\b'''
+keywords = ["ir-"]
+
+[allowlist]
+description = "Allow placeholder and synthetic test keys"
+regexes = [
+  '''ir-\.\.\.''',
+  '''ir-example-key-12345''',
+  '''ir-unit-key''',
+  '''ir-very-secret-token-987654321''',
+  '''ir-abcdefghijklmnopqrstuvwxyz123456''',
+]
