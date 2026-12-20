@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <title>تنظیم ابزارهای کدنویسی هوش مصنوعی با ایران روتر | IranRouter AI Coding Setup</title>
-  <meta name="description" content="تولیدکنندهٔ آفلاین فایل تنظیمات Claude Code، opencode، Codex CLI، Continue، Cursor و Cline برای اتصال به API رسمی ایران روتر (iranrouter.com).">
+  <meta name="description" content="تولیدکننده آفلاین فایل تنظیمات Claude Code، opencode، Codex CLI، Continue، Cursor و Cline برای اتصال به API رسمی ایران روتر (iranrouter.com).">
   <style>
     @font-face {
       font-family: "Vazirmatn";
@@ -14,151 +15,258 @@
       font-style: normal;
       font-display: swap;
     }
+
     :root {
-      --brand: #27457f;
-      --bg: #f6f8fc;
+      --paper: #ffffff;
       --card: #ffffff;
-      --text: #162033;
-      --muted: #526078;
-      --border: #d7e0ee;
-      --code-bg: #0f172a;
-      --code-text: #e2e8f0;
+      --card-alt: #f8f9fc;
+      --well: #f4f6fb;
+      --terminal: #1c212b;
+      --terminal-head: #232936;
+      --terminal-line: #2c3341;
+      --terminal-ink: #d7dbe6;
+      --night: #101829;
+      --ink: #151a26;
+      --ink-2: #465268;
+      --ink-3: #606b7d;
+      --line: #eaecf0;
+      --line-strong: #d2d7e0;
+      --brand: #27457f;
+      --brand-tint: #eef3fb;
+      --brand-line: #dce6f7;
+      --copper: #c7682b;
+      --copper-hover: #af5922;
+      --copper-tint: #fff3e8;
+      --copper-ink: #8f4319;
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1220;
-        --card: #111b2e;
-        --text: #e6edf8;
-        --muted: #9eb0cc;
-        --border: #23334f;
+        --paper: #0d1424;
+        --card: #141d30;
+        --card-alt: #172034;
+        --well: rgba(255, 255, 255, 0.05);
+        --terminal: #0f1522;
+        --terminal-head: #151d2e;
+        --terminal-line: #27324a;
+        --night: #080d18;
+        --ink: #eceef6;
+        --ink-2: #a9b2c6;
+        --ink-3: #8790a6;
+        --line: rgba(180, 195, 235, 0.14);
+        --line-strong: rgba(180, 195, 235, 0.28);
+        --brand: #8fb0ee;
+        --brand-tint: rgba(102, 140, 220, 0.14);
+        --brand-line: rgba(143, 176, 238, 0.26);
+        --copper: #d77a3c;
+        --copper-hover: #e1884d;
+        --copper-tint: rgba(240, 163, 94, 0.15);
+        --copper-ink: #f0a35e;
       }
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
     }
     button, select, input { font-family: inherit; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
-    header {
-      background: var(--brand);
-      color: #fff;
-      border-radius: 14px;
-      padding: 28px;
+    a { color: var(--brand); text-underline-offset: 4px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .topbar-in {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-logo { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+    .brand-logo svg { height: 25px; width: auto; display: block; }
+    .top-link {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .top-link:hover { color: var(--brand); }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 22px 64px; }
+    .hero { margin-bottom: 28px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.35; }
+    .hero p { margin: 0; color: var(--ink-2); }
+    .mark { background: var(--copper-tint); color: var(--copper-ink); padding: 2px 8px; font-weight: 600; }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--card);
       margin-bottom: 24px;
     }
-    header h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    header p { margin: 0; opacity: 0.92; }
-    header a { color: #dbeafe; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 20px;
+    .panel-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card-alt);
     }
     .controls {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 16px;
     }
-    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
     select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line-strong);
       background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+    .terminal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--terminal-head);
+      border-bottom: 1px solid var(--terminal-line);
+      color: #c5cde0;
+      font-size: 0.86rem;
     }
     pre {
-      margin: 12px 0 0;
-      padding: 16px;
-      border-radius: 10px;
-      background: var(--code-bg);
-      color: var(--code-text);
+      margin: 0;
+      padding: 20px;
+      background: var(--terminal);
+      color: var(--terminal-ink);
       overflow-x: auto;
       direction: ltr;
       text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.88rem;
-      line-height: 1.5;
+      line-height: 1.65;
     }
-    button {
-      background: var(--brand);
+    .copy-btn {
+      background: var(--copper);
       color: #fff;
       border: 0;
-      border-radius: 8px;
-      padding: 9px 16px;
+      padding: 7px 14px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .meta { font-size: 0.9rem; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: 14px; }
-    .links a { color: var(--brand); text-decoration: none; font-weight: 600; }
-    @media (prefers-color-scheme: dark) { .links a { color: #93b4f5; } }
-    footer { font-size: 0.88rem; color: var(--muted); margin-top: 24px; text-align: center; }
+    .copy-btn:hover { background: var(--copper-hover); }
+    .note { padding: 14px 22px; font-size: 0.88rem; color: var(--ink-2); border-top: 1px solid var(--line); }
+
+    .summary {
+      border: 1px solid var(--line);
+      padding: 22px;
+      background: var(--card-alt);
+    }
+    .summary h2 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; }
+    .summary p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.92rem; direction: ltr; text-align: left; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-3);
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>تولیدکنندهٔ تنظیمات ابزارهای کدنویسی ایران روتر</h1>
-      <p>آفلاین، بدون ارسال هیچ کلید API به مرورگر یا سرور. مناسب اتصال Cursor، Claude Code، opencode، Codex CLI، Continue و Cline به <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-header-fa">iranrouter.com</a>.</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand-logo" href="https://iranrouter.github.io/" aria-label="پرتال پروژه‌های ایران روتر">
+        <svg viewBox="0 0 1006.6 274.623" fill="currentColor" aria-hidden="true" focusable="false">
+          <g transform="translate(0 50.327) scale(2.83095)">
+            <rect x="53.42" y="6.47" width="7.93" height="25.64" transform="translate(76.67 -38.1) rotate(90)"></rect>
+            <path d="M22.46,41v7.93s52.42,0,52.42,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39H22.46Z"></path>
+            <path d="M27.4,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7L0,55.85l13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+            <rect x="299.51" y="47.65" width="7.93" height="25.64" transform="translate(363.94 -243) rotate(90)"></rect>
+            <rect x="240.63" width="11.01" height="48.93"></rect>
+            <rect x="344.57" width="11.01" height="48.93"></rect>
+            <rect x="196.08" y="13.7" width="7.93" height="11.01" transform="translate(219.25 -180.84) rotate(90)"></rect>
+            <path d="M194.9,56.5v7.93s14.59,0,14.59,0c13.32,0,24.11-10.79,24.11-24.11V15.24s-11,0-11,0v24.34c0,9.34-7.57,16.92-16.92,16.92h-10.78Z"></path>
+            <path d="M205.18,56.5v7.93h-14.59c-13.32,0-24.11-10.79-24.11-24.11V15.24h11v24.34c0,9.34,7.57,16.92,16.92,16.92h10.78Z"></path>
+            <path d="M275.51,41v7.93s49.49,0,49.49,0c6.95,0,12.59-5.63,12.59-12.59V15.24s-11,0-11,0v20.37c0,2.98-2.42,5.39-5.39,5.39h-45.68Z"></path>
+            <path d="M277.63,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+            <g fill="var(--brand)">
+              <path d="M94.45,29.03v7.31c0,6.42,4.8,11.72,11.01,12.48.51.08,1.04.11,1.57.11h23.13s0-7.93,0-7.93h-19.32c-2.92,0-5.29-2.32-5.38-5.22v-6.19c0-3.55,2.88-6.43,6.43-6.43h29.5s0-7.92,0-7.92h-33.15c-.96,0-1.89.1-2.79.28-6.28,1.29-11,6.85-11,13.51Z"></path>
+              <path d="M141.44,15.24v28.07c0,3.33-1.59,6.45-4.27,8.42l-16.85,12.7-6.28-8.58,13.41-10.18c1.87-1.37,2.98-3.55,2.98-5.87V15.24h11.01Z"></path>
+              <path d="M159.44,15.24v37.2c0,3.33-1.59,6.45-4.27,8.42l-24.25,18.37-6.36-8.55,16.51-12.55,2.39-1.8,1.19-.91s.08-.07.12-.1c2.31-1.98,3.66-4.87,3.66-7.94V15.24h11.01Z"></path>
+            </g>
+          </g>
+        </svg>
+      </a>
+      <a class="top-link" href="https://iranrouter.github.io/">بازگشت به پرتال پروژه‌ها</a>
+    </div>
+  </header>
 
-    <section class="card">
-      <div class="controls">
-        <div>
-          <label for="tool">ابزار کدنویسی (Tool)</label>
-          <select id="tool">
-            <option value="claude-code">Claude Code (/anthropic)</option>
-            <option value="opencode">opencode (/v1)</option>
-            <option value="codex">OpenAI Codex CLI (/v1)</option>
-            <option value="continue">Continue (/v1)</option>
-            <option value="cursor">Cursor (/v1)</option>
-            <option value="cline">Cline (/v1)</option>
-          </select>
-        </div>
-        <div>
-          <label for="plan">نوع کلید / پلن (Plan)</label>
-          <select id="plan">
-            <option value="free">پلن رایگان (Free — با پسوند :free)</option>
-            <option value="paid">کلید اعتباری (Pay-as-you-go — بدون :free)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="meta" id="target-note"></div>
-        <button type="button" id="copy-btn">کپی تنظیمات</button>
-      </div>
-      <pre id="output"></pre>
-      <p class="meta">نکته امنیتی: هیچ کلید واقعی داخل این صفحه وارد نکنید. بعد از کپی، کلید <code>ir-...</code> را فقط در متغیر محیطی یا بخش امن ابزار قرار دهید.</p>
+  <main class="wrap">
+    <section class="hero">
+      <h1>تولیدکننده تنظیمات ابزارهای کدنویسی ایران روتر</h1>
+      <p>کاملاً <mark class="mark">آفلاین و بدون ارسال کلید API</mark> برای اتصال Cursor، Claude Code، opencode، Codex CLI، Continue و Cline به درگاه رسمی <a href="https://iranrouter.com/fa?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-header-fa">iranrouter.com</a>.</p>
     </section>
 
-    <section class="card">
+    <section class="panel">
+      <div class="panel-head">
+        <div class="controls">
+          <div>
+            <label for="tool">ابزار کدنویسی (Tool)</label>
+            <select id="tool">
+              <option value="claude-code">Claude Code (/anthropic)</option>
+              <option value="opencode">opencode (/v1)</option>
+              <option value="codex">OpenAI Codex CLI (/v1)</option>
+              <option value="continue">Continue (/v1)</option>
+              <option value="cursor">Cursor (/v1)</option>
+              <option value="cline">Cline (/v1)</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan">نوع کلید / پلن (Plan)</label>
+            <select id="plan">
+              <option value="free">پلن رایگان (Free — با پسوند :free)</option>
+              <option value="paid">کلید اعتباری (Pay-as-you-go — بدون :free)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-head">
+        <span id="target-note"></span>
+        <button type="button" class="copy-btn" id="copy-btn">کپی تنظیمات</button>
+      </div>
+      <pre id="output"></pre>
+      <div class="note">نکته امنیتی: هیچ کلید واقعی داخل این صفحه وارد نکنید. بعد از کپی، کلید <code>ir-...</code> را فقط در متغیر محیطی یا بخش امن ابزار قرار دهید.</div>
+    </section>
+
+    <section class="summary">
       <h2>English Summary</h2>
       <p><strong>IranRouter</strong> (<a href="https://iranrouter.com/en?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-en">iranrouter.com</a>) is the official AI API gateway for Iran: one <code>ir-</code> key for GPT, Claude, Gemini, DeepSeek, and 570+ models with Rial billing. This static page runs 100% locally in your browser with zero external scripts or network calls.</p>
       <div class="links">
+        <a href="https://iranrouter.github.io/">پرتال پروژه‌های ایران روتر</a>
         <a href="https://iranrouter.com/fa/docs/quickstart?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-quickstart-fa">مستندات فارسی</a>
         <a href="https://iranrouter.com/fa/models?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-models-fa">فهرست مدل‌ها</a>
         <a href="https://iranrouter.com/en/docs/guides/tools?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=evergreen-ai-coding-setup&amp;utm_content=pages-tools-en">Tools Docs (EN)</a>
-        <a href="https://iranrouter.github.io/">پورتال پروژه‌های ایران روتر</a>
         <a href="https://github.com/IranRouter/ai-coding-setup">GitHub Repo</a>
-        <a href="https://github.com/IranRouter/examples">API Examples</a>
       </div>
     </section>
+  </main>
 
-    <footer>
-      تنها وب‌سایت رسمی برند ایران روتر <strong>iranrouter.com</strong> است.
-    </footer>
-  </div>
+  <footer>
+    تنها وب‌سایت رسمی برند ایران روتر <strong>iranrouter.com</strong> است.
+  </footer>
 
   <script>
     (function () {
@@ -260,7 +368,7 @@
           return;
         }
         navigator.clipboard.writeText(outEl.textContent).then(function () {
-          copyBtn.textContent = "کپی شد!";
+          copyBtn.textContent = "کپی شد";
           setTimeout(function () { copyBtn.textContent = "کپی تنظیمات"; }, 1800);
         });
       });
