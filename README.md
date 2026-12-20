@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://iranrouter.github.io/ai-coding-setup/"><img src="./assets/icon.svg" alt="IranRouter AI Coding Setup" width="64" height="64"></a>
+</p>
+
 # IranRouter AI Coding Setup
 
 Ready-to-use configuration templates, an offline diagnostic CLI, and a static browser config generator for connecting popular AI coding tools to [IranRouter](https://iranrouter.com/en?utm_source=github&utm_medium=referral&utm_campaign=evergreen-ai-coding-setup&utm_content=readme-intro) — the official Iranian AI API gateway (`iranrouter.com`). One `ir-` key, Rial billing, no foreign card required.
