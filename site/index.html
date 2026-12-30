@@ -66,12 +66,13 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
       background: var(--paper);
       color: var(--ink);
       line-height: 1.75;
+      overflow-x: clip;
     }
     button, select, input { font-family: inherit; }
     a { color: var(--brand); text-underline-offset: 4px; }
@@ -141,6 +142,18 @@
       border-bottom: 1px solid var(--terminal-line);
       color: #c5cde0;
       font-size: 0.86rem;
+    }
+    #target-note {
+      direction: ltr;
+      text-align: left;
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    @media (max-width: 600px) {
+      .topbar-in { padding: 0 16px; gap: 10px; }
+      .brand-logo svg { height: 22px; }
+      .wrap { padding: 24px 16px 48px; }
+      .panel-head { padding: 16px; }
     }
     pre {
       margin: 0;
